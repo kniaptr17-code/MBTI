@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Kepribadian 16 Tipe</title>
+<style>
+:root{
+  --bg:#f5f6fa;--card:#ffffff;--ink:#1f2433;--muted:#6b7280;--line:#e6e8ee;
+  --agree:#33a474;--dis:#88619a;--neutral:#a3a8b3;--accent:#4f46e5;
+  --nt:#88619a;--nf:#33a474;--sj:#4298b4;--sp:#d9a22e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;margin-bottom:18px}
+.brand .logo{width:34px;height:34px;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.brand .logo i{display:block}
+.screen{display:none}.screen.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:18px;padding:32px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05)}
+h1{font-size:2rem;line-height:1.25;margin:0 0 12px}
+h2{font-size:1.3rem;margin:0 0 12px}
+h3{font-size:1.05rem;margin:0 0 10px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 28px;font-size:1rem;font-weight:600;cursor:pointer;transition:.15s;font-family:inherit}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.ghost:hover{border-color:#c9cdd6}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.step{background:var(--bg);border-radius:14px;padding:16px}
+.step b{display:block;margin-bottom:4px}
+.dims{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.dim{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.93rem}
+.dim b{color:var(--accent)}
+
+/* Kuis */
+.progress-wrap{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px}
+.progress-info{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);margin-bottom:6px}
+.bar{height:8px;background:#e3e5eb;border-radius:999px;overflow:hidden}
+.bar>div{height:100%;width:0;background:var(--agree);transition:width .3s}
+.q{padding:38px 8px;border-bottom:1px solid var(--line);text-align:center;transition:opacity .3s}
+.q:last-child{border-bottom:0}
+.q.done{opacity:.5}
+.q.done:hover{opacity:.85}
+.q.miss{background:#fff7ed;border-radius:12px}
+.q p{font-size:1.18rem;font-weight:600;margin:0 auto 22px;max-width:640px}
+.q .num{color:var(--muted);font-weight:500;margin-right:4px}
+.scale{display:flex;align-items:center;justify-content:center;gap:14px}
+.lbl{font-weight:700;font-size:.95rem;width:100px}
+.lbl.a{color:var(--agree);text-align:right}
+.lbl.d{color:var(--dis);text-align:left}
+.dots{display:flex;align-items:center;gap:14px}
+.opt{border-radius:50%;border:3px solid currentColor;background:#fff;cursor:pointer;padding:0;transition:transform .12s,background .15s}
+.opt:hover{transform:scale(1.08)}
+.opt.o0,.opt.o6{width:56px;height:56px}
+.opt.o1,.opt.o5{width:46px;height:46px}
+.opt.o2,.opt.o4{width:38px;height:38px}
+.opt.o3{width:30px;height:30px}
+.opt.o0,.opt.o1,.opt.o2{color:var(--agree)}
+.opt.o3{color:var(--neutral)}
+.opt.o4,.opt.o5,.opt.o6{color:var(--dis)}
+.opt.o0:hover,.opt.o1:hover,.opt.o2:hover{background:rgba(51,164,116,.15)}
+.opt.o4:hover,.opt.o5:hover,.opt.o6:hover{background:rgba(136,97,154,.15)}
+.opt.o3:hover{background:rgba(163,168,179,.18)}
+.opt.sel{background:currentColor!important}
+.opt.sel::after{content:"✓";color:#fff;font-weight:700;font-size:1rem}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
+.warn{color:#c2410c;font-size:.93rem;min-height:1.4em;text-align:center;margin-top:12px}
+
+/* Hasil */
+.hero{border-radius:18px;padding:34px 32px;color:#fff;position:relative;overflow:hidden}
+.hero .kicker{opacity:.9;font-size:.95rem;font-weight:600;letter-spacing:.02em}
+.hero .code{font-size:4rem;font-weight:800;letter-spacing:.06em;line-height:1.1;margin:6px 0 4px}
+.hero .nick{font-size:1.5rem;font-weight:700;margin-bottom:10px}
+.hero .grp{display:inline-block;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:999px;font-size:.88rem;font-weight:600}
+.hero .date{position:absolute;right:24px;top:22px;font-size:.82rem;opacity:.85}
+.section{margin-top:18px}
+.trait{margin:16px 0 20px}
+.trait-head{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:6px}
+.trait-head span.dom{color:var(--ink)}
+.trait-head span.sub{color:var(--muted);font-weight:500}
+.track{position:relative;height:12px;border-radius:999px;background:#eceef3;overflow:hidden}
+.fill{position:absolute;top:0;bottom:0;border-radius:999px}
+.trait-note{font-size:.88rem;color:var(--muted);margin-top:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ul.list{margin:0;padding:0;list-style:none}
+ul.list li{position:relative;padding:7px 0 7px 30px;border-bottom:1px dashed var(--line)}
+ul.list li:last-child{border-bottom:0}
+ul.list li::before{position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#fff}
+ul.plus li::before{content:"+";background:var(--agree)}
+ul.minus li::before{content:"−";background:#e0645c}
+ul.tips li::before{content:"→";background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.92rem}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;cursor:pointer;font-family:inherit;text-align:center;transition:.15s}
+.tbtn b{display:block;font-size:1.05rem;letter-spacing:.04em}
+.tbtn small{color:var(--muted);font-size:.78rem}
+.tbtn:hover{border-color:#c9cdd6}
+.tbtn.me{border-color:var(--accent)}
+.tbtn.active{background:var(--bg)}
+.gtitle{grid-column:1/-1;font-size:.85rem;font-weight:700;margin-top:6px}
+.disclaimer{font-size:.85rem;color:var(--muted);margin-top:22px;padding:16px;border-radius:12px;background:#eef0f5}
+#otherProfile:empty{display:none}
+
+@media (max-width:640px){
+  .card{padding:22px}
+  h1{font-size:1.6rem}
+  .steps,.dims,.cols{grid-template-columns:1fr}
+  .types{grid-template-columns:repeat(2,1fr)}
+  .scale{flex-wrap:wrap;gap:6px}
+  .dots{order:1;width:100%;justify-content:space-between;gap:4px}
+  .lbl{order:2;width:48%;font-size:.85rem}
+  .lbl.a{text-align:left}.lbl.d{text-align:right}
+  .opt.o0,.opt.o6{width:44px;height:44px}
+  .opt.o1,.opt.o5{width:37px;height:37px}
+  .opt.o2,.opt.o4{width:31px;height:31px}
+  .opt.o3{width:26px;height:26px}
+  .q p{font-size:1.05rem}
+  .hero{padding:26px 22px}
+  .hero .code{font-size:3rem}
+  .hero .date{position:static;display:block;margin-bottom:6px}
+}
+@media print{
+  body{background:#fff}
+  .noprint,.progress-wrap{display:none!important}
+  .card{box-shadow:none;padding:12px 0}
+  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .fill,ul.list li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand noprint">
+    <div class="logo"><i style="background:var(--nt)"></i><i style="background:var(--nf)"></i><i style="background:var(--sj)"></i><i style="background:var(--sp)"></i></div>
+    Tes Kepribadian 16 Tipe
+  </div>
+
+  <!-- ====== INTRO ====== -->
+  <section id="intro" class="screen active">
+    <div class="card">
+      <h1>Kenali tipe kepribadian Anda</h1>
+      <p class="muted">Tes gratis 60 pernyataan berdasarkan empat dimensi kepribadian ala MBTI. Bisa dikerjakan tanpa internet, dan hasilnya langsung muncul di akhir tes.</p>
+
+      <div class="steps">
+        <div class="step"><b>1. Jawab jujur</b>Pilih seberapa setuju Anda dengan setiap pernyataan. Tidak ada jawaban benar atau salah.</div>
+        <div class="step"><b>2. Jangan terlalu lama</b>Ikuti reaksi pertama Anda. Sekitar 10–12 menit.</div>
+        <div class="step"><b>3. Hindari pilihan tengah</b>Pilihan netral boleh, tetapi hasil lebih tajam jika Anda condong ke satu sisi.</div>
+      </div>
+
+      <h3>Empat dimensi yang diukur</h3>
+      <div class="dims">
+        <div class="dim"><b>E / I</b>: Ekstrovert atau Introvert. Dari mana Anda mendapat energi.</div>
+        <div class="dim"><b>S / N</b>: Sensing atau Intuition. Cara Anda menangkap informasi.</div>
+        <div class="dim"><b>T / F</b>: Thinking atau Feeling. Cara Anda mengambil keputusan.</div>
+        <div class="dim"><b>J / P</b>: Judging atau Perceiving. Cara Anda mengatur hidup.</div>
+      </div>
+
+      <div class="btns">
+        <button class="btn primary" id="btnStart">Mulai Tes →</button>
+        <button class="btn ghost" id="btnResume" style="display:none">Lanjutkan tes sebelumnya</button>
+        <button class="btn ghost" id="btnLast" style="display:none">Lihat hasil terakhir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== KUIS ====== -->
+  <section id="quiz" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-info"><span id="pageInfo">Halaman 1 dari 6</span><span id="countInfo">0 / 60 terjawab</span></div>
+      <div class="bar"><div id="barFill"></div></div>
+    </div>
+    <div class="card">
+      <div id="qbox"></div>
+      <div class="warn" id="warn"></div>
+      <div class="nav">
+        <button class="btn ghost" id="btnPrev">← Kembali</button>
+        <button class="btn primary" id="btnNext">Lanjut →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== HASIL ====== -->
+  <section id="result" class="screen">
+    <div id="myProfile"></div>
+
+    <div class="card section noprint">
+      <div class="btns" style="margin-top:0">
+        <button class="btn primary" onclick="window.print()">Cetak / Simpan PDF</button>
+        <button class="btn ghost" id="btnRetake">Ulangi Tes</button>
+      </div>
+    </div>
+
+    <div class="card section noprint">
+      <h2>Jelajahi 16 tipe lainnya</h2>
+      <p class="muted">Klik salah satu tipe untuk membaca profilnya.</p>
+      <div class="types" id="typeGrid"></div>
+    </div>
+    <div id="otherProfile" class="noprint"></div>
+
+    <div class="disclaimer">
+      <b>Catatan:</b> Tes ini disusun berdasarkan teori tipe psikologis Carl Jung dan empat dimensi yang dipopulerkan oleh Myers–Briggs. Tes ini <b>bukan</b> asesmen MBTI® resmi. Hasilnya bersifat indikatif untuk refleksi diri dan pengembangan pribadi, bukan diagnosis psikologis, dan sebaiknya tidak dipakai sebagai satu-satunya dasar keputusan rekrutmen. Kepribadian bisa berkembang. Jika skor suatu dimensi mendekati 50%, kedua sisi sama-sama kuat dalam diri Anda.
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ================= DATA PERTANYAAN =================
+   k = +1 : setuju mengarah ke huruf pertama (E, S, T, J)
+   k = -1 : setuju mengarah ke huruf kedua (I, N, F, P) */
+const RAW = {
+  EI: [
+    ["Saya merasa bersemangat setelah menghabiskan waktu bersama banyak orang.", 1],
+    ["Saya lebih suka menghabiskan akhir pekan dengan tenang, sendirian atau bersama satu-dua orang dekat.", -1],
+    ["Di acara baru, saya mudah memulai obrolan dengan orang yang belum saya kenal.", 1],
+    ["Saya cenderung memikirkan sesuatu dengan matang sebelum mengatakannya.", -1],
+    ["Saya menikmati menjadi pusat perhatian.", 1],
+    ["Setelah acara sosial yang ramai, saya butuh waktu sendiri untuk mengisi ulang energi.", -1],
+    ["Saya lebih mudah memahami pikiran saya sendiri dengan membicarakannya bersama orang lain.", 1],
+    ["Saya lebih suka punya sedikit sahabat dekat daripada banyak kenalan.", -1],
+    ["Saya merasa nyaman bekerja di tempat yang ramai dan penuh interaksi.", 1],
+    ["Dalam kelompok, saya lebih sering menjadi pendengar daripada pembicara.", -1],
+    ["Saya cepat bosan jika terlalu lama sendirian.", 1],
+    ["Saya lebih suka bekerja sendiri daripada dalam tim.", -1],
+    ["Saya suka mengajak orang lain untuk ikut kegiatan atau acara.", 1],
+    ["Saya merasa canggung saat harus berbasa-basi dengan orang asing.", -1],
+    ["Ketika ada masalah, saya cenderung langsung membicarakannya dengan orang lain.", 1]
+  ],
+  SN: [
+    ["Saya lebih percaya pada pengalaman nyata daripada teori.", 1],
+    ["Saya sering memikirkan berbagai kemungkinan di masa depan.", -1],
+    ["Saya memperhatikan detail kecil yang sering terlewat oleh orang lain.", 1],
+    ["Saya senang membahas ide-ide abstrak dan filosofis.", -1],
+    ["Saya lebih suka instruksi yang jelas, langkah demi langkah.", 1],
+    ["Saya sering melamun atau tenggelam dalam imajinasi.", -1],
+    ["Saya lebih tertarik pada hal yang praktis dan bisa langsung diterapkan.", 1],
+    ["Saya suka mencari makna tersembunyi atau pola di balik suatu kejadian.", -1],
+    ["Saya lebih nyaman memakai cara yang sudah terbukti berhasil daripada mencoba cara baru yang belum teruji.", 1],
+    ["Saya mudah mendapat ide-ide baru yang tidak biasa.", -1],
+    ["Saat bercerita, saya cenderung menyampaikan fakta secara runtut dan apa adanya.", 1],
+    ["Saya lebih menikmati memikirkan “bagaimana jika…” daripada “apa yang ada sekarang”.", -1],
+    ["Saya lebih fokus pada apa yang terjadi saat ini daripada apa yang mungkin terjadi nanti.", 1],
+    ["Saya tertarik pada karya seni, cerita, atau film yang terbuka untuk banyak tafsiran.", -1],
+    ["Saya lebih suka belajar lewat praktik langsung daripada membaca konsep.", 1]
+  ],
+  TF: [
+    ["Saat mengambil keputusan, saya lebih mengutamakan logika daripada perasaan.", 1],
+    ["Saya mudah ikut merasakan apa yang dirasakan orang lain.", -1],
+    ["Saya lebih suka berkata jujur apa adanya, walaupun bisa menyinggung perasaan.", 1],
+    ["Menjaga keharmonisan dalam kelompok sangat penting bagi saya.", -1],
+    ["Saya senang berdebat untuk menguji kekuatan sebuah argumen.", 1],
+    ["Saya sering mempertimbangkan dampak keputusan terhadap perasaan orang lain.", -1],
+    ["Menurut saya, aturan harus berlaku sama untuk semua orang tanpa pengecualian.", 1],
+    ["Saya mudah tersentuh oleh cerita yang mengharukan.", -1],
+    ["Saya lebih menghargai kompetensi seseorang daripada keramahannya.", 1],
+    ["Saya sulit menolak permintaan orang lain karena tidak ingin mengecewakan mereka.", -1],
+    ["Saat teman curhat, saya cenderung langsung memberi solusi.", 1],
+    ["Saya merasa tidak nyaman jika ada konflik di sekitar saya.", -1],
+    ["Saya bisa tetap tenang dan objektif meskipun situasinya emosional.", 1],
+    ["Nilai-nilai pribadi lebih menentukan keputusan saya daripada analisis untung-rugi.", -1],
+    ["Saya lebih ingin dikenal sebagai orang yang adil daripada orang yang baik hati.", 1]
+  ],
+  JP: [
+    ["Saya suka membuat rencana dan jadwal yang jelas.", 1],
+    ["Saya lebih suka membiarkan pilihan tetap terbuka daripada cepat memutuskan.", -1],
+    ["Saya biasanya menyelesaikan tugas jauh sebelum tenggat waktu.", 1],
+    ["Saya sering mengerjakan sesuatu mendekati tenggat waktu (deadline).", -1],
+    ["Ruang kerja atau kamar saya biasanya rapi dan teratur.", 1],
+    ["Saya menikmati spontanitas dan kejutan.", -1],
+    ["Saya merasa gelisah jika rencana berubah mendadak.", 1],
+    ["Saya lebih suka “lihat nanti saja” daripada merencanakan semuanya dari awal.", -1],
+    ["Saya suka membuat daftar tugas (to-do list) dan mencentangnya satu per satu.", 1],
+    ["Saya sering memulai banyak hal sekaligus, tetapi tidak semuanya selesai.", -1],
+    ["Saya merasa lega ketika sebuah keputusan sudah diambil.", 1],
+    ["Saat liburan, saya lebih suka jalan-jalan tanpa jadwal yang kaku.", -1],
+    ["Saya lebih produktif jika bekerja dengan sistem dan rutinitas.", 1],
+    ["Saya mudah beradaptasi ketika keadaan tiba-tiba berubah.", -1],
+    ["Bagi saya, tepat waktu adalah hal yang sangat penting.", 1]
+  ]
+};
+
+const DORDER = ["EI","SN","TF","JP"];
+const DIM = {
+  EI:{a:"E",b:"I",an:"Ekstrovert",bn:"Introvert",
+      ad:"mendapat energi dari interaksi dan aktivitas di luar diri",
+      bd:"mendapat energi dari waktu tenang dan dunia batin"},
+  SN:{a:"S",b:"N",an:"Sensing",bn:"Intuition",
+      ad:"berfokus pada fakta, detail, dan hal yang nyata",
+      bd:"berfokus pada pola, makna, dan kemungkinan"},
+  TF:{a:"T",b:"F",an:"Thinking",bn:"Feeling",
+      ad:"memutuskan berdasarkan logika dan objektivitas",
+      bd:"memutuskan berdasarkan nilai dan dampaknya pada orang lain"},
+  JP:{a:"J",b:"P",an:"Judging",bn:"Perceiving",
+      ad:"menyukai struktur, rencana, dan kepastian",
+      bd:"menyukai fleksibilitas, spontanitas, dan pilihan terbuka"}
+};
+
+// Susun pertanyaan berselang-seling antar dimensi
+const ORDERS = [["EI","SN","TF","JP"],["TF","JP","EI","SN"],["SN","EI","JP","TF"],["JP","TF","SN","EI"]];
+const Q = [];
+for (let i = 0; i < 15; i++) {
+  for (const d of ORDERS[i % 4]) Q.push({ t: RAW[d][i][0], k: RAW[d][i][1], d });
+}
+
+const VALUES = [3,2,1,0,-1,-2,-3];
+const LABELS = ["Sangat setuju","Setuju","Agak setuju","Netral","Agak tidak setuju","Tidak setuju","Sangat tidak setuju"];
+const PER = 10;
+const PAGES = Math.ceil(Q.length / PER);
+
+/* ================= DATA TIPE ================= */
+const GROUPS = {
+  NT:{name:"Rasional",color:"var(--nt)",hex:"#88619a",desc:"Analitis, strategis, haus pengetahuan"},
+  NF:{name:"Idealis",color:"var(--nf)",hex:"#33a474",desc:"Empatik, idealis, mencari makna"},
+  SJ:{name:"Penjaga",color:"var(--sj)",hex:"#4298b4",desc:"Bertanggung jawab, teratur, setia"},
+  SP:{name:"Artisan",color:"var(--sp)",hex:"#d9a22e",desc:"Spontan, praktis, berorientasi aksi"}
+};
+function groupOf(c){ return c[1]==="N" ? (c[2]==="T"?"NT":"NF") : (c[3]==="J"?"SJ":"SP"); }
+
+const TYPES = {
+  INTJ:{nick:"Sang Strategis",
+    desc:"Pemikir mandiri yang visioner dan analitis. INTJ senang menyusun rencana jangka panjang, melihat sistem secara utuh, dan terus mencari cara untuk memperbaikinya. Mereka menghargai pengetahuan dan kompetensi, dan bekerja paling baik saat diberi keleluasaan.",
+    plus:["Berpikir strategis dan jauh ke depan","Mandiri dan yakin pada keputusannya","Haus ilmu dan cepat memahami hal rumit","Tegas dan fokus pada tujuan","Objektif dalam menilai ide"],
+    minus:["Bisa terkesan dingin atau arogan","Kurang sabar terhadap hal yang dianggap tidak efisien","Sulit mengekspresikan perasaan","Cenderung terlalu kritis","Kadang mengabaikan sisi sosial dan emosional"],
+    karier:["Perencana strategis","Analis data","Ilmuwan / peneliti","Software engineer / arsitek sistem","Konsultan manajemen","Ahli hukum"],
+    tips:["Luangkan waktu untuk mendengar perasaan orang lain, bukan hanya argumennya","Sampaikan kritik dengan cara yang membangun","Ingat bahwa rencana terbaik tetap butuh dukungan orang lain"]},
+  INTP:{nick:"Sang Pemikir",
+    desc:"Analis yang penuh rasa ingin tahu dan menikmati dunia ide. INTP suka membongkar cara kerja sesuatu, menemukan celah dalam logika, dan merumuskan teori baru. Mereka santai, mandiri, dan lebih tertarik memahami sesuatu daripada sekadar menyelesaikannya.",
+    plus:["Analitis dan logis","Kreatif memecahkan masalah rumit","Terbuka terhadap ide baru","Objektif dan jujur secara intelektual","Mandiri dan tidak mudah terpengaruh"],
+    minus:["Sering menunda dan sulit menuntaskan","Terlalu lama berpikir sampai lupa praktiknya","Kurang peka terhadap perasaan orang","Bisa terkesan cuek atau menjauh","Tidak suka rutinitas dan aturan kaku"],
+    karier:["Programmer / developer","Peneliti","Data scientist","Akademisi","Insinyur","Analis sistem"],
+    tips:["Pecah ide besar menjadi langkah kecil yang bisa diselesaikan","Tetapkan tenggat waktu untuk diri sendiri","Ungkapkan apresiasi kepada orang di sekitar secara langsung"]},
+  ENTJ:{nick:"Sang Pemimpin Visioner",
+    desc:"Pemimpin alami yang tegas, ambisius, dan efisien. ENTJ cepat melihat apa yang perlu diperbaiki, menyusun strategi, lalu menggerakkan orang untuk mewujudkannya. Mereka menikmati tantangan dan menghargai hasil nyata.",
+    plus:["Kepemimpinan kuat dan percaya diri","Strategis dan berorientasi hasil","Tegas mengambil keputusan","Efisien dan terorganisir","Komunikatif dan persuasif"],
+    minus:["Bisa terlalu dominan atau mengatur","Kurang sabar dengan orang yang lebih lambat","Terkesan keras atau kurang peka","Sulit mengakui kesalahan sendiri","Cenderung terlalu fokus pada pekerjaan"],
+    karier:["Eksekutif / direktur","Manajer proyek","Pengusaha","Konsultan bisnis","Pengacara","Manajer keuangan"],
+    tips:["Beri ruang bagi orang lain untuk berpendapat sebelum memutuskan","Akui usaha tim, bukan hanya hasilnya","Sisihkan waktu untuk istirahat dan hubungan pribadi"]},
+  ENTP:{nick:"Sang Inovator",
+    desc:"Pemikir cepat yang cerdas, jenaka, dan suka tantangan intelektual. ENTP senang bertukar pikiran, mempertanyakan cara lama, dan melahirkan ide-ide baru. Mereka energik dan mudah beradaptasi, tetapi cepat bosan dengan rutinitas.",
+    plus:["Kreatif dan penuh ide","Cepat berpikir dan pandai berargumen","Mudah beradaptasi","Karismatik dan humoris","Berani mencoba hal baru"],
+    minus:["Suka berdebat sampai menyinggung","Sulit fokus pada detail sampai tuntas","Mudah bosan","Kadang mengabaikan aturan","Bisa terkesan kurang serius"],
+    karier:["Wirausaha / startup","Konsultan","Strategi pemasaran & kreatif","Jurnalis","Pengacara","Pengembang produk"],
+    tips:["Pilih satu ide dan tuntaskan sebelum pindah ke ide lain","Bedakan diskusi sehat dari debat yang melelahkan orang lain","Hargai proses dan detail kecil"]},
+  INFJ:{nick:"Sang Penasihat Bijak",
+    desc:"Pribadi idealis yang tenang, berwawasan dalam, dan peduli pada makna. INFJ mampu memahami orang lain secara mendalam dan ingin memberi dampak baik bagi sekitarnya. Mereka memiliki prinsip kuat dan visi tentang dunia yang lebih baik.",
+    plus:["Empati tinggi dan peka","Berwawasan jauh ke depan","Berprinsip dan berintegritas","Kreatif dan inspiratif","Tekun memperjuangkan apa yang diyakini"],
+    minus:["Perfeksionis","Mudah lelah secara emosional","Sulit terbuka kepada orang lain","Sensitif terhadap kritik","Kadang memendam masalah terlalu lama"],
+    karier:["Psikolog / konselor","Penulis","Guru / dosen","Pekerja sosial / NGO","Desainer","Konsultan SDM"],
+    tips:["Belajar berkata “tidak” agar energi tidak habis","Bagikan pikiran dan perasaan Anda lebih awal","Terima bahwa tidak semua hal harus sempurna"]},
+  INFP:{nick:"Sang Idealis",
+    desc:"Pribadi lembut, kreatif, dan setia pada nilai-nilainya. INFP memiliki dunia batin yang kaya dan ingin hidup sesuai dengan apa yang mereka yakini benar. Mereka tulus, terbuka, dan sering menjadi pendukung bagi orang yang tersisih.",
+    plus:["Empatik dan penuh pengertian","Kreatif dan imajinatif","Tulus dan setia pada nilai","Berpikiran terbuka","Bersemangat memperjuangkan hal yang bermakna"],
+    minus:["Terlalu idealis sehingga mudah kecewa","Kesulitan dengan urusan praktis dan administratif","Mudah tersinggung","Sering menyalahkan diri sendiri","Cenderung menunda"],
+    karier:["Penulis / editor","Desainer / ilustrator","Konselor","Pekerja kemanusiaan","Psikolog","Pengajar seni / bahasa"],
+    tips:["Ubah idealisme menjadi langkah kecil yang konkret","Jangan terlalu keras pada diri sendiri","Ingat bahwa kritik pada pekerjaan bukan kritik pada diri Anda"]},
+  ENFJ:{nick:"Sang Pembimbing",
+    desc:"Pribadi hangat, karismatik, dan pandai menggerakkan orang. ENFJ peka terhadap kebutuhan orang lain dan senang membantu mereka berkembang. Mereka sering tampil sebagai pemimpin yang menginspirasi dan menyatukan kelompok.",
+    plus:["Komunikator yang hangat dan meyakinkan","Peduli dan suportif","Pemimpin yang menginspirasi","Terorganisir dan dapat diandalkan","Pandai membangun kerja sama"],
+    minus:["Terlalu memikirkan pendapat orang lain","Sulit menolak permintaan","Cenderung ikut campur urusan orang","Mudah lelah karena terlalu banyak memberi","Sensitif terhadap kritik"],
+    karier:["Guru / pelatih","Manajer SDM","Konselor","Humas / komunikasi","Fasilitator komunitas","Pemimpin organisasi"],
+    tips:["Perhatikan kebutuhan Anda sendiri, bukan hanya orang lain","Biarkan orang lain belajar dari prosesnya sendiri","Tetapkan batasan yang sehat"]},
+  ENFP:{nick:"Sang Inspirator",
+    desc:"Pribadi antusias, kreatif, dan mudah bergaul. ENFP melihat hidup penuh kemungkinan dan senang terhubung dengan orang dan ide baru. Semangat mereka menular dan sering membuat orang di sekitarnya ikut bersemangat.",
+    plus:["Antusias dan energik","Kreatif dan penuh ide","Ramah dan mudah akrab","Empatik dan peka","Fleksibel dan terbuka"],
+    minus:["Mudah terdistraksi","Kurang teratur dan sering menunda","Sulit menuntaskan proyek","Mudah jenuh dengan rutinitas","Terlalu banyak memikirkan perasaan"],
+    karier:["Kreator konten / pemasaran","Jurnalis","Konselor","Wirausaha sosial","Event organizer","Trainer / fasilitator"],
+    tips:["Gunakan daftar tugas sederhana untuk menjaga fokus","Pilih prioritas dan tuntaskan","Sisihkan waktu tenang untuk merenung"]},
+  ISTJ:{nick:"Sang Pelaksana Andal",
+    desc:"Pribadi bertanggung jawab, teliti, dan dapat diandalkan. ISTJ menghargai fakta, aturan, dan tradisi, serta bekerja secara sistematis sampai tuntas. Mereka memegang komitmen dan menjadi tulang punggung yang stabil bagi tim.",
+    plus:["Bertanggung jawab dan dapat dipercaya","Teliti dan detail","Disiplin dan konsisten","Jujur dan lugas","Sistematis dan terorganisir"],
+    minus:["Kaku terhadap perubahan","Kurang ekspresif secara emosional","Bisa terlalu kritis pada cara orang lain","Sulit menerima ide yang belum terbukti","Cenderung memaksakan aturan"],
+    karier:["Akuntan / auditor","Administrasi & keuangan","Legal / kepatuhan","Manajer operasional","Insinyur","Aparatur sipil negara"],
+    tips:["Sesekali cobalah terbuka pada cara baru","Ungkapkan apresiasi dan perasaan secara langsung","Ingat bahwa fleksibilitas juga sebuah kekuatan"]},
+  ISFJ:{nick:"Sang Pengayom",
+    desc:"Pribadi hangat, rendah hati, dan sangat setia. ISFJ senang merawat dan melindungi orang-orang di sekitarnya, sering bekerja di balik layar tanpa banyak bicara. Mereka teliti, sabar, dan mengingat detail kecil tentang orang lain.",
+    plus:["Peduli dan suportif","Teliti dan dapat diandalkan","Sabar dan setia","Praktis dan pekerja keras","Pendengar yang baik"],
+    minus:["Sulit berkata “tidak”","Cenderung memendam perasaan","Kurang nyaman dengan perubahan","Terlalu rendah hati sehingga kontribusinya kurang terlihat","Mudah merasa bersalah"],
+    karier:["Perawat / tenaga kesehatan","Guru","Administrasi / HRD","Pekerja sosial","Pustakawan","Layanan pelanggan"],
+    tips:["Sampaikan kebutuhan Anda dengan jelas","Tunjukkan dan banggakan hasil kerja Anda","Beri diri Anda izin untuk beristirahat"]},
+  ESTJ:{nick:"Sang Organisator",
+    desc:"Pribadi tegas, praktis, dan terorganisir. ESTJ menyukai keteraturan, menetapkan standar yang jelas, dan memastikan pekerjaan selesai sesuai rencana. Mereka pemimpin yang lugas dan menjunjung tinggi tanggung jawab.",
+    plus:["Terorganisir dan efisien","Tegas dan lugas","Bertanggung jawab dan berdedikasi","Pemimpin dengan arahan yang jelas","Setia pada komitmen"],
+    minus:["Kaku dan keras kepala","Kurang sabar terhadap cara yang berbeda","Terkesan otoriter","Kurang peka terhadap perasaan","Sulit bersantai"],
+    karier:["Manajer / supervisor","Administrator","Manajer operasional","Hakim / legal","Keuangan & perbankan","Militer / kepolisian"],
+    tips:["Dengarkan sudut pandang lain sebelum menetapkan aturan","Tunjukkan empati saat memberi arahan","Sisakan ruang untuk spontanitas"]},
+  ESFJ:{nick:"Sang Tuan Rumah",
+    desc:"Pribadi ramah, peduli, dan senang membuat orang lain nyaman. ESFJ peka terhadap suasana sosial, aktif dalam komunitas, dan suka memastikan semua orang merasa dilibatkan. Mereka praktis dan dapat diandalkan dalam urusan sehari-hari.",
+    plus:["Hangat dan mudah bergaul","Peduli dan suka membantu","Bertanggung jawab dan teliti","Pandai menjaga harmoni","Kooperatif dalam tim"],
+    minus:["Terlalu membutuhkan pengakuan","Sensitif terhadap kritik","Sulit menghadapi konflik","Kurang terbuka pada ide yang tidak biasa","Cenderung mengorbankan diri sendiri"],
+    karier:["Tenaga kesehatan","Guru","HRD / humas","Event organizer","Layanan pelanggan","Penjualan"],
+    tips:["Ingat bahwa nilai diri Anda tidak bergantung pada pujian orang","Hadapi konflik kecil sebelum membesar","Beri ruang untuk ide yang berbeda"]},
+  ISTP:{nick:"Sang Pemecah Masalah",
+    desc:"Pribadi tenang, praktis, dan cekatan. ISTP suka memahami cara kerja sesuatu dengan mencobanya langsung, dan tampil terbaik saat menangani masalah nyata dengan cepat. Mereka mandiri, logis, dan menikmati kebebasan.",
+    plus:["Tenang dalam situasi krisis","Praktis dan terampil","Logis dan realistis","Mandiri","Fleksibel dan spontan"],
+    minus:["Sulit berkomitmen jangka panjang","Tertutup dan sulit ditebak","Mudah bosan","Kurang peka terhadap perasaan orang","Bisa mengambil risiko berlebihan"],
+    karier:["Teknisi / mekanik","Insinyur","Pilot / pengemudi profesional","Analis forensik","Programmer","Atlet / pelatih"],
+    tips:["Komunikasikan rencana Anda kepada orang terdekat","Pertimbangkan dampak jangka panjang sebelum bertindak","Latih diri untuk mengungkapkan perasaan"]},
+  ISFP:{nick:"Sang Seniman",
+    desc:"Pribadi lembut, sensitif, dan artistik. ISFP menikmati keindahan, pengalaman saat ini, dan kebebasan untuk mengekspresikan diri. Mereka rendah hati, ramah, dan setia pada nilai-nilai pribadinya.",
+    plus:["Kreatif dan punya selera estetika","Ramah dan rendah hati","Peka dan penuh perhatian","Fleksibel dan santai","Mampu menikmati saat ini"],
+    minus:["Sulit merencanakan jangka panjang","Menghindari konflik","Mudah tersinggung","Kurang suka persaingan","Tidak nyaman dengan struktur yang kaku"],
+    karier:["Desainer / ilustrator","Fotografer","Musisi","Chef / kuliner","Terapis / tenaga kesehatan","Pekerja lingkungan / satwa"],
+    tips:["Buat rencana sederhana untuk tujuan jangka panjang","Sampaikan ketidaksetujuan dengan tenang","Percayai kemampuan Anda sendiri"]},
+  ESTP:{nick:"Sang Pengambil Aksi",
+    desc:"Pribadi energik, berani, dan berorientasi tindakan. ESTP suka terjun langsung, berpikir cepat di lapangan, dan menikmati tantangan. Mereka pandai membaca situasi dan orang, serta tidak takut mengambil risiko.",
+    plus:["Berani dan percaya diri","Cepat bertindak dan beradaptasi","Pandai bergaul dan persuasif","Praktis dan realistis","Cekatan menyelesaikan masalah di lapangan"],
+    minus:["Tidak sabaran","Cenderung mengambil risiko berlebihan","Kurang suka perencanaan","Bisa mengabaikan perasaan orang","Mudah bosan dengan teori"],
+    karier:["Sales / marketing","Wirausaha","Atlet","Paramedis / pemadam kebakaran","Negosiator","Manajer lapangan"],
+    tips:["Pikirkan konsekuensi sebelum bertindak","Latih kesabaran untuk proyek jangka panjang","Dengarkan perasaan orang lain"]},
+  ESFP:{nick:"Sang Pemeriah",
+    desc:"Pribadi ceria, spontan, dan suka bersosialisasi. ESFP menikmati hidup, senang menghibur, dan membuat suasana menjadi hidup. Mereka praktis, murah hati, dan peka terhadap kebutuhan orang di sekitarnya.",
+    plus:["Ceria dan menyenangkan","Ramah dan mudah akrab","Praktis dan spontan","Murah hati dan peduli","Pandai membaca suasana"],
+    minus:["Mudah terdistraksi","Kurang merencanakan jangka panjang","Menghindari konflik dan masalah serius","Bisa impulsif, termasuk soal uang","Sensitif terhadap kritik"],
+    karier:["Event organizer","Presenter / penyiar","Pariwisata / perhotelan","Fashion / desain","Guru anak-anak","Layanan pelanggan"],
+    tips:["Buat anggaran dan rencana sederhana","Hadapi masalah lebih awal","Sisihkan waktu untuk refleksi"]}
+};
+
+/* ================= STATE ================= */
+const KEY = "tes16tipe_v1";
+let answers = new Array(Q.length).fill(null);
+let page = 0;
+let lastResult = null;
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify({answers, page, lastResult})); }catch(e){}
+}
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (s && Array.isArray(s.answers) && s.answers.length === Q.length){
+      answers = s.answers; page = Math.min(s.page || 0, PAGES-1); lastResult = s.lastResult || null;
+    }
+  }catch(e){}
+}
+
+const $ = s => document.querySelector(s);
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  window.scrollTo({top:0, behavior:"auto"});
+}
+
+/* ================= KUIS ================= */
+function answeredCount(){ return answers.filter(a => a !== null).length; }
+
+function updateProgress(){
+  const n = answeredCount();
+  $("#barFill").style.width = (n / Q.length * 100) + "%";
+  $("#countInfo").textContent = n + " / " + Q.length + " terjawab";
+  $("#pageInfo").textContent = "Halaman " + (page+1) + " dari " + PAGES;
+}
+
+function renderPage(){
+  const box = $("#qbox");
+  box.innerHTML = "";
+  const start = page * PER, end = Math.min(start + PER, Q.length);
+  for (let i = start; i < end; i++){
+    const div = document.createElement("div");
+    div.className = "q" + (answers[i] !== null ? " done" : "");
+    div.id = "q" + i;
+    const dots = VALUES.map((v, j) =>
+      `<button type="button" class="opt o${j}${answers[i] === j ? " sel" : ""}" data-i="${i}" data-j="${j}" aria-label="${LABELS[j]}" title="${LABELS[j]}"></button>`
+    ).join("");
+    div.innerHTML = `<p><span class="num">${i+1}.</span>${Q[i].t}</p>
+      <div class="scale"><span class="lbl a">Setuju</span><div class="dots">${dots}</div><span class="lbl d">Tidak setuju</span></div>`;
+    box.appendChild(div);
+  }
+  $("#warn").textContent = "";
+  $("#btnPrev").style.visibility = page === 0 ? "hidden" : "visible";
+  $("#btnNext").textContent = page === PAGES - 1 ? "Lihat Hasil ✓" : "Lanjut →";
+  updateProgress();
+}
+
+$("#qbox").addEventListener("click", e => {
+  const b = e.target.closest(".opt");
+  if (!b) return;
+  const i = +b.dataset.i, j = +b.dataset.j;
+  answers[i] = j;
+  save();
+  const div = b.closest(".q");
+  div.querySelectorAll(".opt").forEach(o => o.classList.toggle("sel", o === b));
+  div.classList.add("done");
+  div.classList.remove("miss");
+  updateProgress();
+  // gulir ke pertanyaan berikutnya yang belum dijawab di halaman ini
+  const end = Math.min((page+1) * PER, Q.length);
+  let next = null;
+  for (let k = i + 1; k < end; k++){ if (answers[k] === null){ next = k; break; } }
+  if (next === null){ for (let k = page*PER; k < i; k++){ if (answers[k] === null){ next = k; break; } } }
+  setTimeout(() => {
+    const target = next !== null ? document.getElementById("q" + next) : $("#btnNext");
+    target.scrollIntoView({behavior:"smooth", block:"center"});
+  }, 150);
+});
+
+$("#btnNext").addEventListener("click", () => {
+  const start = page * PER, end = Math.min(start + PER, Q.length);
+  const missing = [];
+  for (let i = start; i < end; i++) if (answers[i] === null) missing.push(i);
+  if (missing.length){
+    missing.forEach(i => document.getElementById("q" + i).classList.add("miss"));
+    $("#warn").textContent = "Masih ada " + missing.length + " pernyataan yang belum dijawab di halaman ini.";
+    document.getElementById("q" + missing[0]).scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  if (page < PAGES - 1){ page++; save(); renderPage(); window.scrollTo({top:0}); }
+  else { finish(); }
+});
+$("#btnPrev").addEventListener("click", () => { if (page > 0){ page--; save(); renderPage(); window.scrollTo({top:0}); } });
+
+/* ================= SKOR ================= */
+function compute(){
+  const s = {EI:0,SN:0,TF:0,JP:0}, n = {EI:0,SN:0,TF:0,JP:0};
+  Q.forEach((q, i) => { s[q.d] += VALUES[answers[i]] * q.k; n[q.d]++; });
+  let code = "";
+  const dims = {};
+  for (const d of DORDER){
+    const pA = Math.round(50 + (s[d] / (n[d] * 3)) * 50);   // persentase huruf pertama
+    const letter = pA >= 50 ? DIM[d].a : DIM[d].b;
+    code += letter;
+    dims[d] = {pA, letter};
+  }
+  return {code, dims, date: new Date().toISOString()};
+}
+
+function finish(){
+  lastResult = compute();
+  save();
+  renderResult(lastResult);
+  show("result");
+}
+
+/* ================= TAMPILAN HASIL ================= */
+function listHTML(arr, cls){ return `<ul class="list ${cls}">` + arr.map(x => `<li>${x}</li>`).join("") + "</ul>"; }
+
+function profileHTML(code, result){
+  const t = TYPES[code], g = GROUPS[groupOf(code)];
+  let bars = "";
+  if (result){
+    bars = `<div class="card section"><h2>Profil dimensi Anda</h2>` + DORDER.map(d => {
+      const D = DIM[d], pA = result.dims[d].pA, pB = 100 - pA, isA = pA >= 50;
+      const dom = isA ? pA : pB;
+      const fillStyle = isA ? `left:0;width:${pA}%` : `right:0;width:${pB}%`;
+      const balanced = dom <= 55;
+      const note = balanced
+        ? `Seimbang: Anda bisa ${D.ad}, tetapi juga ${D.bd}.`
+        : `Anda cenderung ${isA ? D.ad : D.bd}.`;
+      return `<div class="trait">
+        <div class="trait-head">
+          <span class="${isA?"dom":"sub"}">${D.an} (${D.a}) ${pA}%</span>
+          <span class="${isA?"sub":"dom"}">${pB}% ${D.bn} (${D.b})</span>
+        </div>
+        <div class="track"><div class="fill" style="${fillStyle};background:${g.color}"></div></div>
+        <div class="trait-note">${note}</div>
+      </div>`;
+    }).join("") + `</div>`;
+  }
+  const dateStr = result ? new Date(result.date).toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"}) : "";
+  return `
+    <div class="hero" style="background:${g.color}">
+      ${result ? `<div class="date">Tanggal tes: ${dateStr}</div>` : ""}
+      <div class="kicker">${result ? "Tipe kepribadian Anda" : "Profil tipe"}</div>
+      <div class="code">${code}</div>
+      <div class="nick">${t.nick}</div>
+      <span class="grp">Kelompok ${g.name} · ${g.desc}</span>
+    </div>
+    ${bars}
+    <div class="card section">
+      <h2>Gambaran singkat</h2>
+      <p>${t.desc}</p>
+    </div>
+    <div class="cols section">
+      <div class="card"><h2>Kelebihan</h2>${listHTML(t.plus, "plus")}</div>
+      <div class="card"><h2>Kekurangan</h2>${listHTML(t.minus, "minus")}</div>
+    </div>
+    <div class="card section">
+      <h2>Bidang karier yang sering cocok</h2>
+      <div class="chips">${t.karier.map(k => `<span class="chip">${k}</span>`).join("")}</div>
+    </div>
+    <div class="card section">
+      <h2>Tips pengembangan diri</h2>
+      ${listHTML(t.tips, "tips")}
+    </div>`;
+}
+
+function renderResult(r){
+  $("#myProfile").innerHTML = profileHTML(r.code, r);
+  $("#otherProfile").innerHTML = "";
+  const grid = $("#typeGrid");
+  grid.innerHTML = "";
+  const order = {NT:["INTJ","INTP","ENTJ","ENTP"], NF:["INFJ","INFP","ENFJ","ENFP"], SJ:["ISTJ","ISFJ","ESTJ","ESFJ"], SP:["ISTP","ISFP","ESTP","ESFP"]};
+  for (const gk of ["NT","NF","SJ","SP"]){
+    const h = document.createElement("div");
+    h.className = "gtitle";
+    h.style.color = GROUPS[gk].color;
+    h.textContent = GROUPS[gk].name;
+    grid.appendChild(h);
+    for (const c of order[gk]){
+      const b = document.createElement("button");
+      b.className = "tbtn" + (c === r.code ? " me" : "");
+      b.innerHTML = `<b style="color:${GROUPS[gk].color}">${c}</b><small>${TYPES[c].nick}${c === r.code ? " · Anda" : ""}</small>`;
+      b.addEventListener("click", () => {
+        grid.querySelectorAll(".tbtn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        const box = $("#otherProfile");
+        box.innerHTML = `<div class="section">${profileHTML(c, null)}</div>`;
+        box.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+      grid.appendChild(b);
+    }
+  }
+}
+
+/* ================= TOMBOL ================= */
+function startNew(){
+  answers = new Array(Q.length).fill(null);
+  page = 0;
+  save();
+  renderPage();
+  show("quiz");
+}
+$("#btnStart").addEventListener("click", startNew);
+$("#btnResume").addEventListener("click", () => { renderPage(); show("quiz"); });
+$("#btnLast").addEventListener("click", () => { renderResult(lastResult); show("result"); });
+$("#btnRetake").addEventListener("click", () => {
+  if (confirm("Mulai ulang tes? Jawaban sebelumnya akan dihapus.")) startNew();
+});
+
+/* ================= INIT ================= */
+load();
+const n0 = answeredCount();
+if (n0 > 0 && n0 < Q.length) $("#btnResume").style.display = "inline-flex";
+if (lastResult && TYPES[lastResult.code]) $("#btnLast").style.display = "inline-flex";
+</script>
+</body>
+</html>
